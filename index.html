@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gayatri Das | Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --text-light: #555;
+      --primary: #0984e3;
+      --card: #f8f9fa;
+      --border: #e0e0e0;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --text: #e2e8f0;
+      --text-light: #94a3b8;
+      --primary: #60a5fa;
+      --card: #1e293b;
+      --border: #334155;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      transition: background 0.4s, color 0.4s;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="dark"] header { background: rgba(15,23,42,0.9); }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+    }
+    .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+
+    nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.25s;
+      position: relative;
+    }
+    nav a:hover, nav a.active { color: var(--primary); }
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -6px;
+      left: 0;
+      background: var(--primary);
+      transition: width 0.3s;
+    }
+    nav a:hover::after, nav a.active::after { width: 100%; }
+
+    .theme-toggle { background:none; border:none; font-size:1.5rem; cursor:pointer; }
+    .hamburger { display:none; font-size:1.8rem; cursor:pointer; }
+
+    @media (max-width: 768px) {
+      nav ul {
+        position: fixed;
+        top:0; right:-100%;
+        width:280px; height:100vh;
+        background: var(--card);
+        flex-direction: column;
+        padding: 80px 32px;
+        transition: right 0.4s ease;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.25);
+      }
+      nav ul.active { right:0; }
+      .hamburger { display:block; }
+    }
+
+    section { padding: 100px 0; scroll-margin-top: 90px; }
+    h2 {
+      font-size: 2.4rem;
+      margin-bottom: 48px;
+      text-align: center;
+      position: relative;
+    }
+    h2::after {
+      content: '';
+      width: 70px;
+      height: 4px;
+      background: var(--primary);
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .hero { min-height: 90vh; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+    .hero h1 { font-size: clamp(3.8rem, 9vw, 6.5rem); font-weight: 300; margin-bottom: 20px; }
+    .subtitle { font-size: 1.7rem; color: var(--text-light); max-width: 720px; margin: 0 auto 40px; }
+
+    /* Skills */
+    .skills-container { margin: 60px 0; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 28px;
+      text-align: center;
+    }
+    .skill-item img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      margin-bottom: 12px;
+    }
+    .skill-pill {
+      background: var(--card);
+      padding: 12px 28px;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 32px;
+      margin-top: 40px;
+    }
+    .project-card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.35s ease;
+      border: 1px solid var(--border);
+    }
+    .project-card:hover { transform: translateY(-12px); box-shadow: 0 20px 50px rgba(0,0,0,0.15); }
+    .project-img {
+      width: 100%;
+      height: 160px;          /* ← Reduced height */
+      object-fit: cover;
+      object-position: top;   /* Better focus on important part */
+    }
+    .project-info { padding: 24px; }
+
+    /* Contact & Footer */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      margin-top: 40px;
+    }
+    .contact-item { text-align: center; }
+    .contact-item i { font-size: 3rem; color: var(--primary); margin-bottom: 16px; }
+
+    footer {
+      text-align: center;
+      padding: 80px 0;
+      border-top: 1px solid var(--border);
+      color: var(--text-light);
+      margin-top: 60px;
+    }
+
+    .certificate-card {
+      background: var(--card);
+      padding: 28px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+  </style>
+</head>
+<body data-theme="light">
+
+<header>
+  <div class="container nav-container">
+    <div class="logo">Gayatri Das</div>
+    
+    <nav>
+      <ul id="nav-menu">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#extras">Extras</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#languages">Languages</a></li>
+      </ul>
+    </nav>
+
+    <button class="theme-toggle" aria-label="Toggle theme">🌙</button>
+    <div class="hamburger">☰</div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HOME -->
+  <section id="home" class="hero">
+    <h1>Gayatri Das</h1>
+    <p class="subtitle">Computer Science Engineering Student | Web Developer | AI/ML Enthusiast</p>
+    <p style="max-width: 680px; margin: 0 auto; color: var(--text-light); font-size: 1.25rem;">
+      Hello! I am a student who is working on making her technical background stronger.
+      I am passionate about web development and artificial intelligence, and I love creating projects that solve real-world problems.
+      Welcome to my portfolio where you can explore my skills, projects, and achievements.
+      I also love to read books, dance and listen to music in my free time.
+    </p>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>Skills</h2>
+
+    <div class="skills-container">
+      <h3 style="text-align:center; color:var(--primary); margin-bottom:32px; font-size:1.8rem;">Domain / Technical Skills</h3>
+      
+      <div class="skills-grid">
+        <div class="skill-item"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg" alt="React.js"><p>React.js</p></div>
+        <div class="skill-item"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png" alt="JavaScript"><p>JavaScript</p></div>
+        <div class="skill-item"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" alt="Python"><p>Python</p></div>
+        <div class="skill-item"><img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Sql_data_base_with_logo.png" alt="SQL"><p>SQL</p></div>
+        <div class="skill-item"><img src="https://opencv.org/wp-content/uploads/2020/07/OpenCV_logo_black_800x800.png" alt="OpenCV"><p>OpenCV</p></div>
+        <div class="skill-item"><img src="https://git-scm.com/images/logos/downloads/Git-Icon-1788C.png" alt="GIT"><p>GIT</p></div>
+        <div class="skill-item"><img src="https://www.mongodb.com/assets/images/global/logos/logo-mongodb-onwhite.svg" alt="MongoDB"><p>MongoDB</p></div>
+        <div class="skill-item"><img src="https://upload.wikimedia.org/wikipedia/commons/6/61/HTML5_logo_and_wordmark.svg" alt="HTML"><p>HTML</p></div>
+        <div class="skill-item"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/CSS3_logo_and_wordmark.svg" alt="CSS"><p>CSS</p></div>
+        <div class="skill-item"><p style="font-size:2.2rem; color:var(--primary); line-height:72px;">API</p><p>APIs</p></div>
+        <div class="skill-item"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Python-logo-notext.svg" alt="AI/ML" style="filter:grayscale(50%);"><p>AI/ML</p></div>
+      </div>
+    </div>
+
+    <div class="skills-container" style="margin-top:80px;">
+      <h3 style="text-align:center; color:var(--primary); margin-bottom:32px; font-size:1.8rem;">Soft Skills</h3>
+      
+      <div style="display:flex; flex-wrap:wrap; gap:20px; justify-content:center; max-width:1000px; margin:0 auto;">
+        <div class="skill-pill">Management Skills</div>
+        <div class="skill-pill">Creativity</div>
+        <div class="skill-pill">Communication Skills</div>
+        <div class="skill-pill">Negotiation</div>
+        <div class="skill-pill">Critical Thinking</div>
+        <div class="skill-pill">Leadership</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+       <img src="https://i.ytimg.com/vi/9Kk8lLueunw/hq720.jpg" alt="Face Track+ Dashboard" class="project-img">
+        <div class="project-info">
+          <h3>Face Track+</h3>
+          <p class="project-tech">OpenCV · Python · Face Recognition</p>
+          <p>Real-time attendance system using facial recognition</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+      <img src="https://miro.medium.com/v2/resize:fit:1400/1*rDN1RbUDmaoNHiKfXSURog.png" alt="Triotales E-commerce" class="project-img">
+        <div class="project-info">
+          <h3>Triotales</h3>
+          <p class="project-tech">React.js · Node.js · MongoDB</p>
+          <p>Full-featured e-commerce platform</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="https://www.uniqode.com/blog/wp-content/uploads/2022/08/Blog-post_-Colored-QR-Code-1-1.png" alt="QR Code Generator" class="project-img">
+        <div class="project-info">
+          <h3>QR Code Generator</h3>
+          <p class="project-tech">Python · JavaScript</p>
+          <p>Customizable QR code creation tool</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="https://assets.hongkiat.com/uploads/dark-mobile-app-ui/Task-Manager-Mobile-Concept.jpg" 
+       alt="Todo List App" class="project-img">
+        <div class="project-info">
+          <h3>Todo List</h3>
+          <p class="project-tech">React.js · JavaScript · LocalStorage</p>
+          <p>Modern task manager with persistence and dark mode support</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="https://prod-assets.cosmic.aws.dev/a/378NlACyMmg8smWdHz8yLg5Mg3i/cove.webp" 
+       alt="Tic-Tac-Toe Game" class="project-img">
+        <div class="project-info">
+          <h3>Tic-Tac-Toe</h3>
+          <p class="project-tech">React.js · Game Logic · Responsive</p>
+          <p>Interactive two-player game with win detection & animations</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES (text only) -->
+  <section id="certificates">
+    <h2>Certificates</h2>
+    <div style="max-width:1000px; margin:60px auto 0; display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:32px;">
+      <div class="certificate-card">
+        <h4>Hands-on Web Development with JavaScript</h4>
+        <p style="color:var(--text-light); margin-top:12px;">Infosys Springboard</p>
+      </div>
+
+      <div class="certificate-card">
+        <h4>HTML5 - The Language</h4>
+        <p style="color:var(--text-light); margin-top:12px;">Infosys Springboard</p>
+      </div>
+
+      <div class="certificate-card">
+        <h4>CSS3</h4>
+        <p style="color:var(--text-light); margin-top:12px;">Infosys Springboard</p>
+      </div>
+
+      <div class="certificate-card">
+        <h4>Integrated Web Designing</h4>
+        <p style="color:var(--text-light); margin-top:12px;">MSME, TRTC</p>
+      </div>
+
+      <div class="certificate-card">
+        <h4>Internship Certificate</h4>
+        <p style="color:var(--text-light); margin-top:12px;">NIT Agartala</p>
+      </div>
+
+      <div class="certificate-card">
+        <h4>IPR Seminar</h4>
+        <p style="color:var(--text-light); margin-top:12px;">Participation Certificate</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <h2>Education</h2>
+    <div style="max-width:800px; margin:0 auto; background:var(--card); padding:48px; border-radius:16px; border:1px solid var(--border); text-align:center;">
+      <h3 style="color:var(--primary); font-size:1.8rem;">The Assam Kaziranga University</h3>
+      <p style="font-size:1.3rem; margin:16px 0;">B.Tech in Computer Science Engineering</p>
+      <p>Current CGPA: <strong>8.44</strong></p>
+      <p style="color:var(--text-light); margin-top:20px;">Expected Graduation: 2026</p>
+    </div>
+  </section>
+
+  <!-- EXTRAS & LEADERSHIP -->
+  <section id="extras">
+    <h2>Extras & Leadership</h2>
+    <div style="max-width:900px; margin:0 auto; background:var(--card); padding:48px; border-radius:16px; border:1px solid var(--border);">
+      <ul style="list-style:none; font-size:1.25rem; line-height:2.2; text-align:center;">
+        <li><strong>Member of IIC</strong> (Institution's Innovation Council)</li>
+        <li><strong>Chief Editor</strong> – SET Newsletter</li>
+        <li><strong>Anchoring</strong> – Various college and departmental events</li>
+      </ul>
+      <p style="margin-top:32px; color:var(--text-light); text-align:center;">
+        Actively involved in innovation, content creation, team coordination and public speaking.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <h3>Email</h3>
+        <p><a href="mailto:dasgaga2004@gmail.com">dasgaga2004@gmail.com</a></p>
+      </div>
+      <div class="contact-item">
+        <i class="fab fa-linkedin"></i>
+        <h3>LinkedIn</h3>
+        <p><a href="https://github.com/GayatriiD/"></a></p>
+      </div>
+      <div class="contact-item">
+        <i class="fab fa-github"></i>
+        <h3>GitHub</h3>
+        <p><a href="https://github.com/GayatriiD/"></a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGES -->
+  <section id="languages">
+    <h2>Languages</h2>
+    <div style="text-align:center; font-size:1.4rem; max-width:600px; margin:0 auto;">
+      <p>English • Bengali • Assamese • Hindi</p>
+      <p style="margin-top:20px; color:var(--text-light);">
+        Comfortable in professional and casual communication in all four languages
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2025 Gayatri Das • Made with passion & code</p>
+</footer>
+
+<script>
+// Theme Toggle
+const toggle = document.querySelector('.theme-toggle');
+const html = document.documentElement;
+
+function setTheme(theme) {
+  html.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+}
+
+const saved = localStorage.getItem('theme') || 'light';
+setTheme(saved);
+toggle.textContent = saved === 'dark' ? '☀️' : '🌙';
+
+toggle.addEventListener('click', () => {
+  const current = html.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  setTheme(next);
+  toggle.textContent = next === 'dark' ? '☀️' : '🌙';
+});
+
+// Mobile Menu
+document.querySelector('.hamburger').addEventListener('click', () => {
+  document.getElementById('nav-menu').classList.toggle('active');
+  document.querySelector('.hamburger').innerHTML = document.getElementById('nav-menu').classList.contains('active') ? '✕' : '☰';
+});
+
+// Active nav link on scroll
+window.addEventListener('scroll', () => {
+  let current = '';
+  document.querySelectorAll('section[id]').forEach(section => {
+    const sectionTop = section.offsetTop - 150;
+    if (scrollY >= sectionTop) current = section.getAttribute('id');
+  });
+
+  document.querySelectorAll('nav a').forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
